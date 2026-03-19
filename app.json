@@ -1,29 +1,52 @@
 {
   "expo": {
-    "name": "instagram-clone",
+    "name": "Instagram Clone",
     "slug": "instagram-clone",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.instagramclone.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Precisamos de acesso à câmera para tirar fotos e gravar vídeos.",
+        "NSMicrophoneUsageDescription": "Precisamos de acesso ao microfone para gravar áudio.",
+        "NSPhotoLibraryUsageDescription": "Precisamos de acesso à galeria para selecionar fotos e vídeos.",
+        "NSLocationWhenInUseUsageDescription": "Precisamos de acesso à localização para adicionar localização aos posts."
+      }
     },
     "android": {
+      "package": "com.instagramclone.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "ACCESS_FINE_LOCATION",
+        "VIBRATE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-camera",
+      "expo-image-picker",
+      "expo-media-library",
+      "expo-location",
+      "expo-notifications"
+    ]
   }
 }
